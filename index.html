@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!--
+  WORTEX — сайт студии с онлайн-записью.
+  Файлы проекта:
+    index.html — разметка: заставка, шапка, страницы, подвал
+    style.css  — CSS: цвета, тёмная тема, шапка, карточки, форма, адаптив
+    script.js  — JS: переводы УКР/РУС/ENG, каталог, запись, навигация, заставка, тема
+  Языки и тема запоминаются в localStorage браузера.
+-->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Wortex — студия и онлайн-запись</title>
+<!-- Адаптивность: ширина экрана и safe-area для телефонов с вырезом -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Шрифт Sora (Google Fonts); без интернета подставится системный -->
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<!-- СТИЛИ (CSS) — оформление сайта -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- ОБЩИЕ SVG-ОПРЕДЕЛЕНИЯ (не видны): градиенты логотипа и группа #wm, в которую JS рисует букву W.
+     Все плитки с логотипом подключают её через <use href="#wm"> -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="fk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2434"/><stop offset=".5" stop-color="#080c14"/><stop offset="1" stop-color="#02040a"/></linearGradient>
+<linearGradient id="fb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f80ff"/><stop offset="1" stop-color="#0a45c4"/></linearGradient><g id="wm"></g></defs></svg>
+
+<!-- НАЧАЛЬНАЯ ЗАСТАВКА: фон с волнами (SVG), собираемый логотип (#il), надпись WORTEX (#iw) — логотип и надпись лежат в одном блоке #ic, поэтому отступ между ними всегда одинаковый, кнопка «Пропустить» (#sk) -->
+<div id="intro"><div class="wv"><svg viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round">
+ <defs>
+  <linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef4ff"/><stop offset="1" stop-color="#9cbfff"/></linearGradient>
+  <linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82ff"/><stop offset=".6" stop-color="#0b4fd6"/><stop offset="1" stop-color="#06236f"/></linearGradient>
+  <linearGradient id="gN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1330"/><stop offset="1" stop-color="#000"/></linearGradient>
+  <filter id="b40" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="b14" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter>
+ </defs>
+ <ellipse cx="836" cy="470" rx="540" ry="270" fill="#bcd4ff" opacity=".4" filter="url(#b40)"/>
+ <path d="M0 0H780C560 150 300 250 0 640Z" fill="url(#gP)"/>
+ <path d="M0 0H600C440 120 200 250 0 480Z" fill="url(#gR)"/>
+ <path d="M0 0H330C220 70 100 150 0 270Z" fill="url(#gN)"/>
+ <path d="M1672 320C1500 440 1370 600 1200 750C1000 890 820 905 620 941H1672Z" fill="url(#gP)"/>
+ <path d="M1672 450C1520 560 1380 700 1220 800C1060 900 900 925 760 941H1672Z" fill="url(#gR)"/>
+ <path d="M1672 640C1530 730 1400 840 1290 941H1672Z" fill="url(#gN)"/>
+ <path d="M1672 0V240C1560 290 1440 380 1330 500C1420 330 1540 130 1672 0Z" fill="url(#gP)" opacity=".85"/>
+ <path d="M0 941V700C200 600 420 555 640 570C420 650 250 790 130 941Z" fill="url(#gP)" opacity=".85"/>
+ <path d="M0 941V830C120 770 260 710 400 700C270 770 190 860 130 941Z" fill="url(#gR)" opacity=".75"/>
+ <g >
+  <path d="M0 640C250 450 420 230 760 0" stroke="#3b82ff" stroke-opacity=".6" stroke-width="5" filter="url(#b14)"/>
+  <path d="M0 640C250 450 420 230 760 0" stroke="#fff" stroke-opacity=".9" stroke-width="1.4"/>
+  <path d="M280 205C520 150 700 90 1010 -30" stroke="#2f74ff" stroke-opacity=".7" stroke-width="1.3"/>
+  <path d="M1672 330C1500 470 1380 600 1250 720" stroke="#fff" stroke-opacity=".8" stroke-width="1"/>
+  <path d="M620 941C900 800 1150 760 1672 640" stroke="#3b82ff" stroke-opacity=".6" stroke-width="6" filter="url(#b14)"/>
+  <path d="M620 941C900 800 1150 760 1672 640" stroke="#fff" stroke-opacity=".95" stroke-width="1.7"/>
+  <path d="M1180 760C1360 650 1520 540 1672 470" stroke="#fff" stroke-opacity=".85" stroke-width="1.3"/>
+ </g>
+ 
+</svg></div>
+<div id="ic"><svg id="il" viewBox="480 299.5 728 292" preserveAspectRatio="xMidYMid meet"><g fill="none"><circle id="r1" cx="844" cy="445" r="0" stroke="#0b5ae6"/><circle id="r2" cx="844" cy="445" r="0" stroke="#7fb0ff"/></g><g id="ig"><g id="ip"></g></g></svg>
+<div id="iw">WORTEX</div></div><button id="sk">Пропустить</button></div>
+
+<!-- ШАПКА: логотип, меню, переключатели языка и темы, кнопка «Записаться» -->
+<header><div class="w">
+ <a class="lg" href="#home" aria-label="Wortex — на главную"><span class="tile"><svg viewBox="480 290 730 310"><use href="#wm"/></svg></span>WORTEX</a>
+ <!-- Меню (десктоп) -->
+<nav><a href="#home">Главная</a><a href="#catalog">Каталог</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav>
+ <!-- Переключатели: язык (#lg) и тема (#th) — логика в JS, раздел 9 -->
+<div class="ctl"><div class="lang" id="lg" role="group" aria-label="Язык"><button type="button" data-l="1">УКР</button><button type="button" data-l="0">РУС</button><button type="button" data-l="2">ENG</button></div><button id="th" type="button" aria-label="Сменить тему"></button></div><span class="hd"><a class="btn" href="#booking">Записаться</a></span>
+</div></header>
+
+<!-- ОСНОВНОЕ СОДЕРЖИМОЕ: четыре-пять «страниц», видна одна (.pg.on), переключаются по #якорю -->
+<main>
+<!-- СТРАНИЦА «ГЛАВНАЯ» -->
+<section class="pg" id="home">
+ <!-- Hero: заголовок, кнопки и большой логотип с чипами -->
+<div class="w hero"><div>
+  <h1>Запись за минуту. Остальное — наша работа.</h1>
+  <p>Wortex — студия, где сервис работает как часы: понятный каталог, живое расписание и мастера, к которым хочется вернуться.</p>
+  <div class="row"><a class="btn" href="#booking">Выбрать время</a><a class="btn g" href="#catalog">Смотреть услуги</a></div></div>
+  <div class="art"><div class="tile"><svg viewBox="480 290 730 310"><use href="#wm"/></svg></div>
+   <span class="chip" style="left:0;top:14%">Сегодня свободно <b>14:00</b></span><span class="chip" style="right:0;bottom:12%">★ <b>4,9</b> · 1200+ отзывов</span></div>
+ </div>
+ <!-- Тёмная полоса со статистикой -->
+<div class="dk s"><div class="w g4"><div><b>1200+</b><p>довольных клиентов</p></div><div><b>6 лет</b><p>на рынке</p></div><div><b>15</b><p>мастеров в команде</p></div><div><b>4,9</b><p>средняя оценка</p></div></div></div>
+ <!-- Популярные услуги (карточки рисует JS в #pop) -->
+<div class="w s"><div class="hh"><h2>Популярные услуги</h2><a class="btn g" href="#catalog">Весь каталог</a></div><div class="gr" id="pop"></div></div>
+ <!-- Блок «Как это работает» — три шага -->
+<div class="w" style="padding-bottom:72px"><h2>Как это работает</h2><div class="gr" style="counter-reset:n">
+  <div class="cd st"><h3>Выберите услугу</h3><p>В каталоге есть цена, длительность и описание каждой услуги.</p></div>
+  <div class="cd st"><h3>Подберите время</h3><p>Свободные окна видно сразу. Занятое время выделено серым.</p></div>
+  <div class="cd st"><h3>Приходите</h3><p>Мы напомним о визите заранее. Перенести запись можно звонком.</p></div></div></div>
+ <!-- Отзывы клиентов и призыв к записи -->
+<div class="dk s"><div class="w" style="position:relative;z-index:1"><h2>Что говорят клиенты</h2><div class="gr">
+  <div><p class="q">«Записалась с телефона за минуту, пришла — всё готово. Сервис без суеты.»</p><b>Анна К.</b></div>
+  <div><p class="q">«Приятная атмосфера и чёткая работа. Теперь хожу только сюда.»</p><b>Максим Д.</b></div></div>
+  <div class="row"><a class="btn" href="#booking">Записаться сейчас</a></div></div></div>
+</section>
+
+<!-- СТРАНИЦА «КАТАЛОГ»: фильтры (#flt) и карточки (#cat) строит JS -->
+<section class="pg" id="catalog"><div class="w s"><div class="hh"><div><h1 style="font-size:clamp(30px,5vw,48px)">Каталог услуг</h1><p>Выберите услугу и сразу переходите к записи.</p></div><div class="row" id="flt" style="margin:0"></div></div><div class="gr" id="cat"></div></div></section>
+
+<!-- СТРАНИЦА «ЗАПИСЬ»: форма слева, сводка справа -->
+<section class="pg" id="booking"><div class="w s"><h1 style="font-size:clamp(30px,5vw,48px)">Онлайн-запись</h1>
+ <!-- Форма: услуга (#bs), дата (#bd), время (#bt), имя, телефон, комментарий, кнопка отправки (#go) -->
+<div class="fm"><div class="cd" id="bf">
+  <label for="bs">Услуга</label><select id="bs"></select>
+  <label for="bd">Дата</label><input type="date" id="bd">
+  <label>Время</label><div class="sls" id="bt"></div>
+  <label for="bn">Ваше имя</label><input id="bn" autocomplete="name" placeholder="Как к вам обращаться">
+  <label for="bp">Телефон</label><input id="bp" type="tel" autocomplete="tel" placeholder="+380 00 000 00 00">
+  <label for="bc">Комментарий</label><textarea id="bc" rows="3" placeholder="Пожелания (необязательно)"></textarea>
+  <p id="er" style="color:#e5484d;margin:12px 0 0"></p><div class="row"><button class="btn" id="go" type="button">Отправить заявку</button></div></div>
+  <!-- Сводка «Ваша запись» (#sm) и экран успеха (#ok) -->
+<div class="cd sm"><div id="sm"><h3>Ваша запись</h3><dl><dt>Услуга</dt><dd id="s1"></dd><dt>Дата и время</dt><dd id="s2"></dd><dt>Стоимость</dt><dd id="s3"></dd></dl><p>Мы перезвоним для подтверждения записи в течение часа.</p></div>
+  <div class="ok" id="ok"><i>✓</i><h3>Заявка отправлена</h3><p id="ot"></p><a class="btn g" href="#home">На главную</a></div></div></div></div></section>
+
+<!-- СТРАНИЦА «О НАС»: принципы и команда -->
+<section class="pg" id="about"><div class="w s"><h1 style="font-size:clamp(30px,5vw,48px)">О студии Wortex</h1>
+ <p style="font-size:18px;max-width:680px">Мы начали с простой идеи: прийти на услугу должно быть так же легко, как отправить сообщение. Сегодня в Wortex работают 15 мастеров, а запись занимает минуту.</p>
+ <div class="gr" style="margin:32px 0 56px"><div class="cd"><h3>Точность</h3><p>Приходим вовремя и не заставляем ждать вас.</p></div><div class="cd"><h3>Забота</h3><p>Запоминаем ваши предпочтения и подстраиваемся под них.</p></div><div class="cd"><h3>Прозрачность</h3><p>Цена и длительность указаны заранее, без сюрпризов.</p></div></div>
+ <h2>Команда</h2><div class="gr"><div class="cd"><div class="tm">А</div><h3>Алина Верес</h3><p>Основатель, ведущий мастер</p></div><div class="cd"><div class="tm">Д</div><h3>Даниил Орлов</h3><p>Старший мастер</p></div><div class="cd"><div class="tm">М</div><h3>Мария Лис</h3><p>Администратор</p></div></div></div></section>
+
+<!-- СТРАНИЦА «КОНТАКТЫ»: адрес, связь, часы работы, соцсети, карта -->
+<section class="pg" id="contacts"><div class="w s"><h1 style="font-size:clamp(30px,5vw,48px)">Контакты</h1><div class="fm" style="grid-template-columns:1fr 1fr">
+ <div class="gr" style="grid-template-columns:1fr">
+  <div class="cd"><h3>Адрес</h3><p>г. Харьков, ул. Примерная, 10<br>Вход со двора, 2 этаж</p></div>
+  <div class="cd"><h3>Связь</h3><p><a href="tel:+380000000000">+380 00 000 00 00</a><br><a href="mailto:hello@wortex.example">hello@wortex.example</a></p></div>
+  <div class="cd"><h3>Часы работы</h3><p>Пн–Сб: 09:00–20:00<br>Вс: 10:00–18:00</p></div>
+  <div class="cd"><h3>Соцсети</h3><p>Instagram: @wortex.studio<br>Telegram: @wortex_studio<br>Facebook: /wortex.studio</p></div></div>
+ <div class="map" role="img" aria-label="Карта: студия Wortex"><i></i></div></div></div></section>
+</main>
+
+<!-- ПОДВАЛ -->
+<footer><div class="w"><div><a class="lg" href="#home"><span class="tile"><svg viewBox="480 290 730 310"><use href="#wm"/></svg></span>WORTEX</a><p>Студия и онлайн-запись. Приходите, мы всё подготовим.</p></div>
+<div><a href="#catalog">Каталог</a><a href="#booking">Запись</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></div>
+<div><p>г. Харьков, ул. Примерная, 10</p><p>+380 00 000 00 00</p><p>© 2026 Wortex</p></div></div></footer>
+<!-- Нижнее меню для мобильных -->
+<nav class="mn" aria-label="Меню"><a href="#home">Главная</a><a href="#catalog">Каталог</a><a href="#booking">Запись</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav>
+
+<!-- СКРИПТ (JavaScript) — вся логика сайта -->
+<script src="script.js"></script>
+</body>
+</html>
